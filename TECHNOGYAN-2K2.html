@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIPUNA-2K25 | Narayana Engineering College</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            scroll-behavior: smooth;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes popEffect {
+            0%, 100% { transform: scalge(1); text-shadow: 0 0 5px #fff, 0 0 10px #0ff, 0 0 15px #0ff; }
+            50% { transform: scale(1.2); text-shadow: 0 0 10px #fff, 0 0 20px #0ff, 0 0 30px #0ff; }
+        }
+
+        .pop-glow {
+            display: inline-block;
+            animation: popEffect 2s infinite alternate;
+        }
+
+        .center-text {
+            text-align: center;
+            display: block;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: linear-gradient(to right, #4B0082, #800080);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap; /* Prevent wrapping */
+            overflow-x: auto; /* Allow horizontal scrolling if needed */
+        }
+        nav ul li {
+            margin: 0 10px; /* Reduced margin for mobile */
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px; /* Reduced font size for mobile */
+            font-weight: bold;
+            transition: color 0.3s ease;
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+        nav ul li a:hover {
+            color: #ffea00;
+        }
+
+        header {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        header {
+            background: linear-gradient(to right, #4B0082, #800080);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        header img {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        header img:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        h2 {
+            color: #0073e6;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container p {
+            text-align: justify;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .events {
+            margin-top: 2rem;
+        }
+
+        .events ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .events li {
+            background: #eef;
+            border-radius: 10px;
+            padding: 15px;
+            width: calc(33.333% - 20px);
+            transition: transform 0.3s ease;
+        }
+
+        .events li:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Form */
+        .contact-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: #eef;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .vertical-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .vertical-form input, .vertical-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .vertical-form button {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 18px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .vertical-form button:hover {
+            background: linear-gradient(90deg, #0072ff, #00c6ff);
+        }
+
+        /* Form Icons Styling */
+        label i {
+            margin-right: 5px;
+            color: #0073e6;
+        }
+
+        /* Sticky Registration Button */
+        .sticky-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            border-radius: 30px;
+            box-shadow: 0 8px 15px rgba(0, 114, 255, 0.4);
+            animation: float 3s infinite ease-in-out, pop-animation 2s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover Effect */
+        .sticky-button:hover {
+            background: linear-gradient(90deg, #0072ff, #00c6ff);
+            box-shadow: 0 12px 20px rgba(0, 114, 255, 0.6);
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Pop Animation */
+        @keyframes pop-animation {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            left: 0;
+            bottom: 20px;
+            width: 50px;
+            height: 25px;
+            background-color: #0073e6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+            transition: background-color 0.3s ease;
+        }
+
+        #backToTop:active {
+            background-color: #005bb5;
+        }
+
+        footer {
+            background: #0073e6;
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        .social-media a {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: white;
+            transition: color 0.3s ease;
+        }
+
+        .social-media a:hover {
+            color: #00c6ff;
+        }
+
+        /* Image Carousel */
+        .carousel {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            display: block;
+            cursor: pointer;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .carousel-control.prev {
+            left: 10px;
+        }
+
+        .carousel-control.next {
+            right: 10px;
+        }
+
+        /* Popup Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.5s ease;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ffea00;
+        }
+
+        .modal-content p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .modal-content button {
+            background: #ffea00;
+            color: #0072ff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .modal-content button:hover {
+            background: #ffcc00;
+            transform: scale(1.05);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+        }
+
+        /* Sticky WhatsApp Button - Updated */
+        .whatsapp-button {
+            position: fixed;
+            right: 20px;
+            bottom: 60px; /* Adjusted to be slightly higher */
+            z-index: 1000;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #128c7e; /* Darker green on hover */
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.7);
+        }
+
+        /* Tooltip for WhatsApp Button */
+        .whatsapp-button::after {
+            content: "Join WhatsApp for Updates";
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .whatsapp-button:hover::after {
+            opacity: 1;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .whatsapp-button.pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .center-text {
+            text-align: center;
+            display: block;
+            font-size: 20px;
+        }
+
+        .glow {
+            font-weight: bold;
+            text-shadow: 0 0 5px #fff, 0 0 10px #0ff, 0 0 15px #0ff;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .glow:active {
+            transform: scale(1.2); /* Pop effect */
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            /* Adjust navigation for mobile */
+            nav ul li {
+                margin: 0 5px; /* Further reduce margin for mobile */
+            }
+            nav ul li a {
+                font-size: 14px; /* Further reduce font size for mobile */
+            }
+
+            /* Adjust header for mobile */
+            header h1 {
+                font-size: 24px;
+            }
+
+            /* Adjust container padding for mobile */
+            .container {
+                padding: 0.5rem;
+            }
+
+            /* Adjust events list for mobile */
+            .events li {
+                width: 100%; /* Full width on mobile */
+            }
+
+            /* Adjust sticky button for mobile */
+            .sticky-button {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+
+            /* Adjust contact form for mobile */
+            .contact-container {
+                margin: 1rem auto;
+                padding: 0.5rem;
+            }
+
+            /* Adjust carousel for mobile */
+            .carousel {
+                max-width: 100%;
+            }
+
+            /* Adjust modal for mobile */
+            .modal-content {
+                width: 90%;
+                padding: 20px;
+            }
+
+            /* Adjust WhatsApp button for mobile */
+            .whatsapp-button {
+                right: 10px;
+                bottom: 60px;
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+     </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home" id="homeBtn">Home</a></li>
+            <li><a href="#events" id="eventsBtn">Events</a></li>
+      
+            <li><a href="#About" id="AboutBtn">About</a></li>
+            <li><a href="#contact" id="contactBtn">Contact</a></li>
+            <li><a href="#footer" class="pop-glow" id="updatesBtn"><u class="center-text">Updates</u></a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item">
+   
+                </div>
+            </div>
+            <button class="carousel-control prev" onclick="prevSlide()" id="prevBtn">&#10094;</button>
+            <button class="carousel-control next" onclick="nextSlide()" id="nextBtn">&#10095;</button>
+        </div>
+<img src="https://i.ibb.co/KyQ3Bwz/Screenshot-2025-01-12-145608-Copy.png" alt="Technogyan 2K25">
+        <h1>Welcome to TECHNOGYAN-2K25</h1>
+                
+    <style>
+        body {
+            color: #00008B; /* Dark blue color for text */
+        }
+
+        body li {
+            color: #00008B; /* Dark blue color for text within list items */
+            display: flex; /* Make the list items flex containers */
+            align-items: center; /* Align text and icon vertically */
+            justify-content: flex-start; /* Align text and icon to the left */
+        }
+
+        body li i {
+            color: #00008B; /* Dark blue color for icons */
+            margin-right: 10px; /* Add space between icon and text */
+        }
+    </style>
+<center>
+ 
+    <ul>
+        <li data-event="technical-quiz"><i class="fas fa-lightbulb"></i> Technical Quiz</li>
+        <li data-event="poster-presentation"><i class="fas fa-file"></i> Poster Presentation</li>
+        <li data-event="paper-presentation"><i class="fas fa-file-alt"></i> Paper Presentation</li>
+        <li data-event="reel-making"><i class="fas fa-video"></i> Reel Making</li>
+        <li data-event="brain-teasers"><i class="fas fa-brain"></i> Brain Teasers</li>
+        <li data-event="spot-events"><i class="fas fa-hourglass-half"></i> Spot Events</li>
+        <li data-event="quick-fire"><i class="fas fa-fire"></i> AI Prompt Challenge</li>
+        <li data-event="talent-challenge"><i class="fas fa-trophy"></i> Talent Challenge</li>
+    </ul>
+
+
+            </div>
+        </div>
+
+        <!-- Modal for Event Content -->
+        <div class="modal" id="eventModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <h3 id="modalTitle"></h3>
+                <p id="modalContent"></p>
+            </div>
+        </div>
+
+        <script>
+            // Event Data
+            const eventData = {
+                "technical-quiz": {
+                    title: "Technical Quiz (Programming Languages & CSE)",
+                    content: `
+                        <strong>Format:</strong> Multiple-choice questions (MCQs), coding snippets, and conceptual problems.<br>
+                        <strong>Topics:</strong> Programming languages (C, C++, Java, Python, etc.), data structures, algorithms, OS, DBMS, AI, ML, and networking.<br>
+                        <strong>Rounds:</strong><br>
+                        - Preliminary Round: MCQs (Elimination based).<br>
+                        - Semi-Final: Problem-solving and rapid Q&A.<br>
+                        - Final Round: Buzzer round with code debugging and logic-based questions.<br>
+                        <strong>Judging Criteria:</strong> Accuracy, speed, and technical proficiency.
+                    `
+                },
+                "poster-presentation": {
+                    title: "Poster Presentation",
+                    content: `
+                        <strong>Theme:</strong> Must be related to Computer Science, AI, ML, or emerging technologies.<br>
+                        <strong>Format:</strong> A1-size poster (either portrait or landscape).<br>
+                        <strong>Content Structure:</strong><br>
+                        - Title<br>
+                        - Abstract<br>
+                        - Problem Statement<br>
+                        - Methodology<br>
+                        - Results & Conclusion<br>
+                        <strong>Presentation:</strong> 5 minutes per team, followed by 2 minutes Q&A.<br>
+                        <strong>Submission Deadline:</strong> 07-03-2025 (IEEE format required).<br>
+                        <strong>Selection Intimation:</strong> 10-03-2025.
+                    `
+                },
+                "paper-presentation": {
+                    title: "Paper Presentation",
+                    content: `
+                        <strong>Format:</strong> Must follow the IEEE paper format (max 6 pages).<br>
+                        <strong>Topics:</strong> AI, ML, Data Science, IoT, Cybersecurity, Blockchain, Quantum Computing, etc.<br>
+                        <strong>Presentation Time:</strong> 8 minutes presentation + 2 minutes Q&A.<br>
+                        <strong>Submission Deadline:</strong> 07-03-2025.<br>
+                        <strong>Selection Intimation:</strong> 10-03-2025.
+                    `
+                },
+                "reel-making": {
+                    title: "Reel Making",
+                    content: `
+                        <strong>Theme:</strong> Tech-related concepts, innovations, ethical AI, fun educational content, or memes on tech.<br>
+                        <strong>Duration:</strong> 30-60 seconds.<br>
+                        <strong>Format:</strong> MP4, portrait or landscape.<br>
+                        <strong>Judging Criteria:</strong> Creativity, relevance to tech, engagement, and storytelling.
+                    `
+                },
+                "brain-teasers": {
+                    title: "Brain Teasers (MCQ's,Puzzles etc...)",
+                    content: `
+                        <strong>Format:</strong> Quiz on movies, focusing on logic, hidden meanings, and tech-related references in films.<br>
+                        <strong>Rounds:</strong><br>
+                        - topics : MCQs,EVS,Logicak,GK.<br>
+                        - Rounds: Preliminary,semi final,final.<br>
+                        
+                        <strong>Time Limit:</strong> Varies per round.<br>
+                        <strong>Judging Criteria:</strong> Correct answers and time taken.
+                    `
+                },
+                "spot-events": {
+                    title: "Spot Events",
+                    content: `
+                        <strong>Description:</strong> Surprise tasks as tech (could be tech or fun-based challenges).<br>
+                        <strong>Requirements:</strong> Quick execution required within the given time frame.
+                    `
+                },
+                "quick-fire": {
+                    title: "AI Prompt challenge",
+                    content: `
+                        <strong>Format:</strong> By using any AI tool.<br>
+                        <strong>Theme:</strong>Problem solving according to given statement.<br>
+                        <strong>Questions:</strong> Related to tech, puzzles, or general problem-solving.<br>
+                        <strong>Judging Criteria:</strong>First come first serve no.of answers correctly with in the time limit.
+                    `
+                },
+                "talent-challenge": {
+                    title: "Talent Challenge",
+                    content: `
+                        <strong>Description:</strong> Showcase a unique skill, preferably tech-inspired.<br>
+                        <strong>Time Limit:</strong> 3-5 minutes per performance.
+                    `
+                }
+            };
+
+            // Event Listeners for Event Buttons
+            const eventButtons = document.querySelectorAll('.events li');
+            const modal = document.getElementById('eventModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+
+            eventButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const eventId = button.getAttribute('data-event');
+                    const event = eventData[eventId];
+                    modalTitle.innerHTML = event.title;
+                    modalContent.innerHTML = event.content;
+                    modal.style.display = 'flex';
+                });
+            });
+
+            // Close Modal
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+
+            // Close Modal when clicking outside
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            };
+        </script>
+
+        <center>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfkdvHzZ5o7xU0CWc4pg3C8w4Ad8tCCrDH2KCIEK5vDfbgdVg/viewform" target="_blank" style="background-color: #2ecc71; color: #ffffff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none;" id="registerBtn1"> 🚀Click Me to Register!🚀 </a>
+        </center>
+ <!--   </header>  -->
+
+    <div class="container" id="About">
+        <h2><i class="fas fa-graduation-cap"></i> Welcome to Narayana Engineering College, Gudur</h2>
+        <p>
+            NARAYANA EDUCATIONAL INSTITUTIONS are one of the best education providers in India from the pre-primary to professional post-graduation. For the past 40 years, Narayana has been transforming every day to help our students keep pace with changing times and growing challenges. We are delighted to keep our identity intact and walk forward with the spirit of change. We aim to instill pride among our students both past and present. The students are torchbearers of our legacy, we provide secure learning environments, and take care of students to make them responsible individuals through a well-rounded approach and instill bold attitudes in every student to face the world and reach new heights in their chosen careers/professions.
+        </p>
+        <p>
+            Gudur, popularly known as the Capital of Mica, has an economy that depends on mica, lemons, muscovite, quartz, feldspar, vermiculite, and aquaculture. Gudur is surrounded by Balayapalle, Sydapuram, Manubolu, Chillakur, and Ozili mandals. Narayana Group noticed the necessity and importance of a professional college for the ever-growing requirements of industries and hence established Narayana Engineering College at Gudur in 2001.
+        </p>
+        <h3 style="color: orange;">NIPUNA 2K25, Narayana Engineering College Gudur, CSE Symposium, Gudur, Andhra Pradesh, 15th March 2K25</h3>
+        <p>
+            <u>About Event</u><br>
+            NIPUNA is a trademark symposium by the Department of Computer Science and Engineering of Narayana Engineering College GUDUR. NIPUNA is being conducted every year with huge success since its inception in 2017 (NIPUNA 2K17). Students from all over India, including premier colleges, attend NIPUNA every year, which tells the hype surrounding it. This year, NIPUNA 2K25 is coming with a bang full of events, including both technical and fun events.
+        </p>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/hewrIjqGNvc?autoplay=1&mute=1&controls=0&loop=1&playlist=hewrIjqGNvc" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+  
+    <center>
+        <a href="https://forms.gle/AY1fcbAPk8Uz8gL28" target="_blank" style="background-color: #2ecc71; color: #ffffff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none;" id="registerBtn2"> 🚀Click Me to Register!🚀 </a>
+    </center>
+
+    <!-- Sticky Registration Button -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfkdvHzZ5o7xU0CWc4pg3C8w4Ad8tCCrDH2KCIEK5vDfbgdVg/viewform" target="_blank" class="sticky-button" id="stickyRegisterBtn">
+        Register Now->
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">↑</button>
+
+  <!-- Contact Form Section -->
+    <div class="contact-container" id="contact">
+        <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+        <form class="vertical-form" action="https://submit-form.com/D9NQvDtLT">
+            <label for="first-name"><i class="fas fa-user"></i> First Name</label>
+            <input id="first-name" name="first-name" type="text" placeholder="Enter your first name" required />
+            <label for="last-name"><i class="fas fa-user"></i> Last Name</label>
+            <input id="last-name" name="last-name" type="text" placeholder="Enter your last name" required />
+            <label for="Email"><i class="fas fa-envelope"></i> Email  </label>
+            <input id="Email" name="Email" type="text" placeholder="Enter your Email" required />
+            <label for="message"><i class="fas fa-comment"></i> Message</label>
+            <textarea id="message" name="message" cols="15" rows="5" placeholder="Type your message here to contact us shortly..." required></textarea>
+            <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Submit</button>
+        </form>
+    </div>
+
+    <u class="center-text">
+        For event 
+
+ 
+        <a href="https://chat.whatsapp.com/H9tEAZ7H4O42893ig5IjfZ" target="_blank" class="glow" id="whatsappLink">Updates</a>, 
+        join our WhatsApp community! Click on the WhatsApp icon below to join.
+    </u>
+
+    <!-- Footer Section -->
+    <footer id="footer">
+        <div class="social-media">
+            <a href="https://chat.whatsapp.com/H9tEAZ7H4O42893ig5IjfZ" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://youtube.com/@necg_f1?si=u2COPqJ64ke4Ar18" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/necgcse?igsh=MTlyaGVpN2h1NnJsaw==" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="text-align: center;">Social Media</p>
+        &copy; 2025 Narayana Engineering College, Gudur. All Rights Reserved.
+    </footer>
+
+    <!-- Popup Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3>🚀 Register Now! 🚀</h3>
+            <p id="modal-message"></p>
+            <button onclick="window.location.href='https://docs.google.com/forms/d/e/1FAIpQLSfkdvHzZ5o7xU0CWc4pg3C8w4Ad8tCCrDH2KCIEK5vDfbgdVg/viewform'" id="modalRegisterBtn">Register Now</button>
+        </div>
+    </div>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="https://chat.whatsapp.com/H9tEAZ7H4O42893ig5IjfZ" target="_blank" class="whatsapp-button pulse" id="whatsappBtn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Sound effects for buttons
+        const soundEffects = {
+            homeBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            aboutBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            eventsBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            contactBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            updatesBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            prevBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            nextBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            registerBtn1: new Audio('https://www.soundjay.com/buttons/button-11.mp3'),
+            registerBtn2: new Audio('https://www.soundjay.com/buttons/button-11.mp3'),
+            stickyRegisterBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            submitBtn: new Audio('https://www.soundjay.com/buttons/button-11.mp3'),
+            whatsappLink: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            whatsappBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+            modalRegisterBtn: new Audio('https://www.soundjay.com/buttons/button-3.mp3'),
+        };
+
+        // Add event listeners to buttons
+        document.getElementById('homeBtn').addEventListener('click', () => soundEffects.homeBtn.play());
+        document.getElementById('aboutBtn').addEventListener('click', () => soundEffects.aboutBtn.play());
+        document.getElementById('eventsBtn').addEventListener('click', () => soundEffects.eventsBtn.play());
+        document.getElementById('contactBtn').addEventListener('click', () => soundEffects.contactBtn.play());
+        document.getElementById('updatesBtn').addEventListener('click', () => soundEffects.updatesBtn.play());
+        document.getElementById('prevBtn').addEventListener('click', () => soundEffects.prevBtn.play());
+        document.getElementById('nextBtn').addEventListener('click', () => soundEffects.nextBtn.play());
+        document.getElementById('registerBtn1').addEventListener('click', () => soundEffects.registerBtn1.play());
+        document.getElementById('registerBtn2').addEventListener('click', () => soundEffects.registerBtn2.play());
+        document.getElementById('stickyRegisterBtn').addEventListener('click', () => soundEffects.stickyRegisterBtn.play());
+        document.getElementById('submitBtn').addEventListener('click', () => soundEffects.submitBtn.play());
+        document.getElementById('whatsappLink').addEventListener('click', () => soundEffects.whatsappLink.play());
+        document.getElementById('whatsappBtn').addEventListener('click', () => soundEffects.whatsappBtn.play());
+        document.getElementById('modalRegisterBtn').addEventListener('click', () => soundEffects.modalRegisterBtn.play());
+
+        // Back to Top Button Functionality
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                backToTopButton.style.display = "block";
+            } else {
+                backToTopButton.style.display = "none";
+            }
+        };
+
+        backToTopButton.onclick = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Image Carousel Functionality
+        const carouselInner = document.querySelector('.carousel-inner');
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            const offset = -index * 100;
+            carouselInner.style.transform = `translateX(${offset}%)`;
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % carouselItems.length;
+            showSlide(currentIndex);
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + carouselItems.length) % carouselItems.length;
+            showSlide(currentIndex);
+        }
+
+        // Auto slide every 2 seconds
+        setInterval(nextSlide, 2000);
+
+        // Popup Modal Functionality
+        const modal = document.getElementById('modal');
+        const modalMessage = document.getElementById('modal-message');
+
+        const messages = [
+            "🌟 GET READY TO SHINE! Register for NIPUNA-2K25 and win exciting prizes! Limited spots available! 🏆 #NIPUNA2K25 #RegisterNow",
+            "💡 UNLEASH YOUR POTENTIAL! Register now for NIPUNA-2K25 and take home amazing prizes! 🎉 #NIPUNA2K25 #WinBig",
+            "🚀 IT'S TIME TO RISE! Register for NIPUNA-2K25 and get a chance to win exciting prizes! 🏅 #NIPUNA2K25 #RegisterNow",
+            "🔥 BE A PART OF SOMETHING BIG! Register now for NIPUNA-2K25 and win amazing prizes! 🎁 #NIPUNA2K25 #LimitedSpots",
+            "🎯 REGISTER NOW & REAP THE REWARDS! NIPUNA-2K25 is waiting for you! 🏆 #NIPUNA2K25 #WinExcitingPrizes",
+            "💥 TAKE THE FIRST STEP TOWARDS SUCCESS! Register for NIPUNA-2K25 and win big! 🎉 #NIPUNA2K25 #RegisterNow",
+            "⏳ DON'T MISS OUT ON THIS AMAZING OPPORTUNITY! Register now for NIPUNA-2K25 and win exciting prizes! 🏅 #NIPUNA2K25 #LimitedTime",
+            "✨ UNLOCK YOUR POTENTIAL & WIN BIG! Register for NIPUNA-2K25 now! 🎁 #NIPUNA2K25 #RegisterNow"
+        ];
+
+        carouselItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                modalMessage.textContent = messages[index];
+                modal.style.display = 'flex';
+            });
+        });
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
